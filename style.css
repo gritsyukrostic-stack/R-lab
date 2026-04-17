@@ -1,0 +1,147 @@
+:root {
+    --accent: #0057ff;
+    --dark: #121212;
+    --white: #ffffff;
+    --grey: #f4f4f4;
+    --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--white);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    position: fixed;
+    width: 100%;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 15px 5%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.logo span { color: var(--accent); }
+
+nav a {
+    text-decoration: none;
+    color: inherit;
+    margin-left: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(40px, 7vw, 90px);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 20px 45px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 87, 255, 0.3);
+}
+
+/* Services */
+.section { padding: 120px 5%; }
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    padding: 50px;
+    background: var(--grey);
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    background: var(--dark);
+    color: var(--white);
+}
+
+.number {
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    /* Додаємо відступ для контенту на внутрішніх сторінках */
+main {
+    padding-top: 120px; /* щоб текст не ховався під фіксованим хедером */
+    min-height: 80vh;
+}
+
+.inner-header {
+    background: #fff !important; /* На внутрішніх сторінках шапка завжди біла */
+    color: #121212 !important;
+    border-bottom: 1px solid #eee;
+}
+
+.inner-header nav a {
+    color: #121212;
+}
+}
